@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>The Sky of Study</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  transition: 0.5s;
+  text-align: center;
+}
+
+/* 🎨 الثيم الافتراضي */
+body {
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: white;
+}
+
+/* 🌙 light */
+.light {
+  background: linear-gradient(135deg, #e3f2fd, #ffffff);
+  color: black;
+}
+
+/* 🌊 ocean */
+.ocean {
+  background: linear-gradient(135deg, #141e30, #243b55);
+  color: white;
+}
+
+/* 🖤✨ ثيم غيث */
+.ghaith {
+  background: linear-gradient(135deg, #000000, #1a1a1a);
+  color: #d4af37;
+}
+
+header {
+  padding: 20px;
+  background: rgba(0,0,0,0.3);
+}
+
+.topbar {
+  padding: 15px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+select, input, button {
+  padding: 8px;
+  border: none;
+  border-radius: 6px;
+}
+
+.card {
+  background: rgba(255,255,255,0.08);
+  width: 90%;
+  margin: 15px auto;
+  padding: 20px;
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+}
+
+/* 📅 جدول نظيف */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  background: rgba(0,0,0,0.5);
+  padding: 12px;
+}
+
+td {
+  padding: 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+tr:hover td {
+  background: rgba(255,255,255,0.15);
+}
+
+/* 🌟 ذهبي في ثيم غيث */
+.ghaith th {
+  background: #d4af37;
+  color: black;
+}
+
+/* 🔻 التوقيع */
+footer {
+  margin: 20px;
+  opacity: 0.8;
+  font-size: 14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🌌 The Sky of Study</h1>
+<p>نظام الدراسة الذكي - غيث</p>
+</header>
+
+<!-- 🎛️ التحكم -->
+<div class="topbar">
+
+<select onchange="setTheme(this.value)">
+  <option value="dark">Dark</option>
+  <option value="light">Light</option>
+  <option value="ocean">Ocean</option>
+  <option value="ghaith">GHAITH ✨</option>
+</select>
+
+<input type="text" id="subjects" placeholder="رياضيات,فيزياء,كيمياء">
+<input type="number" id="days" placeholder="الأيام">
+<input type="number" id="minutes" placeholder="الدقائق">
+
+<button onclick="generate()">إنشاء الجدول</button>
+
+</div>
+
+<!-- 📅 الجدول -->
+<div class="card">
+
+<table>
+<thead>
+<tr>
+<th>التاريخ</th>
+<th>اليوم</th>
+<th>المادة</th>
+<th>الدقائق</th>
+</tr>
+</thead>
+
+<tbody id="table"></tbody>
+</table>
+
+</div>
+
+<!-- 🔻 التوقيع -->
+<footer>
+BY GHAITH 🤍✨
+</footer>
+
+<script>
+
+/* 🎨 تغيير الثيم */
+function setTheme(theme) {
+  document.body.className = "";
+
+  if(theme === "light") document.body.classList.add("light");
+  if(theme === "ocean") document.body.classList.add("ocean");
+  if(theme === "ghaith") document.body.classList.add("ghaith");
+}
+
+/* 📅 الجدول */
+function generate() {
+
+  let subjects = document.getElementById("subjects").value.split(",");
+  let days = parseInt(document.getElementById("days").value);
+  let minutes = document.getElementById("minutes").value;
+
+  let table = document.getElementById("table");
+  table.innerHTML = "";
+
+  let today = new Date();
+  let index = 0;
+
+  for(let i = 0; i < days; i++) {
+
+    let date = new Date();
+    date.setDate(today.getDate() + i);
+
+    let subject = subjects[index % subjects.length].trim();
+
+    table.innerHTML += `
+      <tr>
+        <td>${date.toLocaleDateString()}</td>
+        <td>${i + 1}</td>
+        <td>${subject}</td>
+        <td>${minutes}</td>
+      </tr>
+    `;
+
+    index++;
+  }
+}
+
+</script>
+
+</body>
+</html>
